@@ -20,7 +20,9 @@ proto ── buf generate ──► typed clients: TypeScript · Swift · Kotlin
 web · iOS · Android ── Connect ──► Go BFF ── gRPC ──► Go services ──► PostgreSQL, hospital ERP
 ```
 
-![M4Labs home screen: a greeting and the four modules, Nodal, Tino, Documentações and TI](assets/m4labs-home.png)
+![Nodal, the doctor's dashboard: monthly billing, today's appointments on a clock face, career level and the patient list](assets/m4labs-nodal.png)
+
+*Nodal, the doctor's dashboard. Every name and number in this screenshot is fictional.*
 
 On the web I build the doctor-facing app in React with TanStack Start, Router and Query, and I design its interface and motion in Figma, GSAP and Motion. For the infusion room I built a tablet app in Kotlin and Jetpack Compose that chemotherapy nurses use.
 

@@ -20,6 +20,8 @@ proto ── buf generate ──► typed clients: TypeScript · Swift · Kotlin
 web · iOS · Android ── Connect ──► Go BFF ── gRPC ──► Go services ──► PostgreSQL, hospital ERP
 ```
 
+![M4Labs home screen: a greeting and the four modules, Nodal, Tino, Documentações and TI](assets/m4labs-home.png)
+
 On the web I build the doctor-facing app in React with TanStack Start, Router and Query, and I design its interface and motion in Figma, GSAP and Motion. For the infusion room I built a tablet app in Kotlin and Jetpack Compose that chemotherapy nurses use.
 
 In late 2026 I trained four neural networks for the platform in Rust with [Burn](https://burn.dev). One is a masked GRU that predicts chemotherapy toxicity risk between cycles. The other three are NLP models that structure doctors' notes. Together they have 1.6M parameters and answer in 1 to 5 ms on CPU, with no GPU or Python in production. The note classifier detects cancer progression with 82% F1; the regex it replaces gets 5%. All four run in shadow mode until the clinical team validates them.

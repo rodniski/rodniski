@@ -22,7 +22,21 @@ const MONO = "ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospac
 const SANS = "ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif";
 const FR = "'Fraunces', Georgia, 'Times New Roman', serif";
 
-const fmt = (n) => n.toLocaleString("pt-BR");
+const fmt = (n) => n.toLocaleString("en-US");
+const EXCLUDED_LANGS = new Set([
+  "HTML",
+  "CSS",
+  "SCSS",
+  "Less",
+  "Markdown",
+  "MDX",
+  "Jupyter Notebook",
+  "TeX",
+  "Makefile",
+  "Dockerfile",
+  "RouterOS Script",
+  "Hack",
+]);
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -75,6 +89,7 @@ async function collect() {
 
   // fase 3 — linguagens + repos. repositoriesContributedTo ITEMIZA os privados/org
   // (commitContributionsByRepository não traz privado), então o Go do m4core entra aqui.
+  const allLangs = new Set();
   const langSize = new Map();
   const langColor = new Map();
   const cr = await gql(`query{
@@ -94,6 +109,8 @@ async function collect() {
   for (const r of contributed.nodes) {
     if (r.isFork) continue;
     for (const e of r.languages?.edges || []) {
+      allLangs.add(e.node.name);
+      if (EXCLUDED_LANGS.has(e.node.name)) continue;
       langSize.set(e.node.name, (langSize.get(e.node.name) || 0) + e.size);
       if (e.node.color) langColor.set(e.node.name, e.node.color);
     }
@@ -113,8 +130,8 @@ async function collect() {
     commits: totalCommits,
     thisYear,
     prs: base.viewer.pullRequests.totalCount,
-    repos: contributed.totalCount, // repos onde contribuiu (inclui privados/org)
-    languages: langSize.size, // linguagens distintas
+    repos: contributed.totalCount, // repos where contributed (includes private/org)
+    languages: allLangs.size, // distinct languages
     topLangs,
   };
 }
@@ -162,21 +179,21 @@ function render(d) {
   }
 
   return `<svg width="495" height="210" viewBox="0 0 495 210" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>Estatísticas de GitHub de Guilherme Rodniski</title>
-<desc>${fmt(d.commits)} commits (inclui privados), ${fmt(d.prs)} pull requests, ${fmt(d.repos)} repositórios, ${fmt(d.languages)} linguagens. Linguagens principais: ${d.topLangs.map((l) => `${l.name} ${l.pct}%`).join(", ")}.</desc>
+<title>GitHub stats for Guilherme Rodniski</title>
+<desc>${fmt(d.commits)} commits (private included), ${fmt(d.prs)} pull requests, ${fmt(d.repos)} repositories, ${fmt(d.languages)} languages. Top languages: ${d.topLangs.map((l) => `${l.name} ${l.pct}%`).join(", ")}.</desc>
 <rect x="0" y="0" width="495" height="210" rx="18" fill="#161B1A"/>
 <line x1="300" y1="34" x2="300" y2="176" stroke="#2A312F" stroke-width="1"/>
 <text x="28" y="42" fill="#B9A87E" font-size="11" letter-spacing="2" font-family="${MONO}">GITHUB · INCL. PRIVATE</text>
 <text x="28" y="98" fill="#E9E5DC" font-size="54" font-weight="600" font-family="${MONO}">${fmt(d.commits)}</text>
 <text x="${heroX}" y="98" fill="#8B928C" font-size="14" font-family="${SANS}">commits</text>
-<text x="28" y="120" fill="#37A88C" font-size="12" font-family="${MONO}">▲ ${fmt(d.thisYear)} este ano</text>
+<text x="28" y="120" fill="#37A88C" font-size="12" font-family="${MONO}">▲ ${fmt(d.thisYear)} this year</text>
 <text x="28" y="166" fill="#C2814B" font-size="22" font-weight="600" font-family="${MONO}">${fmt(d.prs)}</text>
 <text x="28" y="184" fill="#8B928C" font-size="11" font-family="${SANS}">pull requests</text>
 <text x="120" y="166" fill="#37A88C" font-size="22" font-weight="600" font-family="${MONO}">${fmt(d.repos)}</text>
-<text x="120" y="184" fill="#8B928C" font-size="11" font-family="${SANS}">repositórios</text>
+<text x="120" y="184" fill="#8B928C" font-size="11" font-family="${SANS}">repositories</text>
 <text x="200" y="166" fill="#D2B05A" font-size="22" font-weight="600" font-family="${MONO}">${fmt(d.languages)}</text>
-<text x="200" y="184" fill="#8B928C" font-size="11" font-family="${SANS}">linguagens</text>
-<text x="324" y="42" fill="#B9A87E" font-size="11" letter-spacing="2" font-family="${MONO}">LINGUAGENS</text>
+<text x="200" y="184" fill="#8B928C" font-size="11" font-family="${SANS}">languages</text>
+<text x="324" y="42" fill="#B9A87E" font-size="11" letter-spacing="2" font-family="${MONO}">LANGUAGES</text>
 <rect x="324" y="54" width="139" height="9" rx="4.5" fill="#2A312F"/>
 ${segs}
 ${legend}
@@ -188,5 +205,5 @@ const data = SAMPLE ? sampleData() : await collect();
 mkdirSync("assets", { recursive: true });
 writeFileSync("assets/stats.svg", render(data));
 console.log(
-  `stats.svg gerado — commits ${fmt(data.commits)} · prs ${fmt(data.prs)} · repos ${fmt(data.repos)} · langs ${fmt(data.languages)} · top ${data.topLangs.map((l) => l.name).join("/")}${SAMPLE ? " (SAMPLE)" : ""}`
+  `stats.svg generated — commits ${fmt(data.commits)} · prs ${fmt(data.prs)} · repos ${fmt(data.repos)} · langs ${fmt(data.languages)} · top ${data.topLangs.map((l) => l.name).join("/")}${SAMPLE ? " (SAMPLE)" : ""}`
 );

@@ -1,20 +1,58 @@
 <svg width="495" height="210" viewBox="0 0 495 210" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>GitHub stats for Guilherme Rodniski</title>
-<desc>3,716 commits (private included), 364 pull requests, 13 repositories, 22 languages. Top languages: TypeScript 43%, Go 25%, Kotlin 15%, Swift 8%, Rust 2%.</desc>
+<desc>3,718 commits (private included), 364 pull requests, 13 repositories, 22 languages. Top languages: TypeScript 43%, Go 25%, Kotlin 15%, Swift 8%, Rust 2%.</desc>
+<style>
+  .bar {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: grow .65s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .b0 { animation-delay: .12s; }
+  .b1 { animation-delay: .22s; }
+  .b2 { animation-delay: .32s; }
+  .b3 { animation-delay: .42s; }
+  .b4 { animation-delay: .52s; }
+  .row { opacity: 0; animation: fadeIn .45s ease-out forwards; }
+  .r0 { animation-delay: .20s; }
+  .r1 { animation-delay: .28s; }
+  .r2 { animation-delay: .36s; }
+  .r3 { animation-delay: .44s; }
+  .r4 { animation-delay: .52s; }
+  .stat { opacity: 0; animation: fadeIn .5s ease-out forwards; }
+  .st1 { animation-delay: .08s; }
+  .st2 { animation-delay: .18s; }
+  .st3 { animation-delay: .28s; }
+  .pulse { animation: breathe 3.2s ease-in-out infinite; }
+  @keyframes grow { to { transform: scaleX(1); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .row, .stat, .pulse {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
 <rect x="0" y="0" width="495" height="210" rx="18" fill="#161B1A"/>
 <line x1="300" y1="34" x2="300" y2="176" stroke="#2A312F" stroke-width="1"/>
 <text x="28" y="42" fill="#B9A87E" font-size="11" letter-spacing="2" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace">GITHUB · INCL. PRIVATE</text>
-<text x="28" y="98" fill="#E9E5DC" font-size="54" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace">3,716</text>
-<text x="204" y="98" fill="#8B928C" font-size="14" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">commits</text>
-<text x="28" y="120" fill="#37A88C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace">▲ 3,371 this year</text>
-<text x="28" y="166" fill="#C2814B" font-size="22" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace">364</text>
-<text x="28" y="184" fill="#8B928C" font-size="11" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">pull requests</text>
-<text x="120" y="166" fill="#37A88C" font-size="22" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace">13</text>
-<text x="120" y="184" fill="#8B928C" font-size="11" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">repositories</text>
-<text x="200" y="166" fill="#D2B05A" font-size="22" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace">22</text>
-<text x="200" y="184" fill="#8B928C" font-size="11" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">languages</text>
+<g class="stat st1">
+  <text x="28" y="98" fill="#E9E5DC" font-size="54" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace">3,718</text>
+  <text x="204" y="98" fill="#8B928C" font-size="14" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">commits</text>
+</g>
+<text class="stat st2" x="28" y="120" fill="#37A88C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace"><tspan class="pulse">▲</tspan> 3,373 this year</text>
+<g class="stat st3">
+  <text x="28" y="166" fill="#C2814B" font-size="22" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace">364</text>
+  <text x="28" y="184" fill="#8B928C" font-size="11" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">pull requests</text>
+  <text x="120" y="166" fill="#37A88C" font-size="22" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace">13</text>
+  <text x="120" y="184" fill="#8B928C" font-size="11" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">repositories</text>
+  <text x="200" y="166" fill="#D2B05A" font-size="22" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace">22</text>
+  <text x="200" y="184" fill="#8B928C" font-size="11" font-family="ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif">languages</text>
+</g>
 <text x="324" y="42" fill="#B9A87E" font-size="11" letter-spacing="2" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace">LANGUAGES</text>
 <rect x="324" y="54" width="139" height="9" rx="4.5" fill="#2A312F"/>
-<rect x="324" y="54" width="60" height="9" rx="4.5" fill="#3178c6"/><rect x="385" y="54" width="35" height="9" rx="4.5" fill="#00ADD8"/><rect x="421" y="54" width="21" height="9" rx="4.5" fill="#A97BFF"/><rect x="443" y="54" width="11" height="9" rx="4.5" fill="#F05138"/><rect x="455" y="54" width="3" height="9" rx="4.5" fill="#dea584"/>
-<rect x="324" y="80" width="9" height="9" rx="2" fill="#3178c6"/><text x="340" y="89" fill="#E9E5DC" font-size="13" font-family="'Fraunces', Georgia, 'Times New Roman', serif">TypeScript</text><text x="463" y="89" fill="#8B928C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace" text-anchor="end">43%</text><rect x="324" y="102" width="9" height="9" rx="2" fill="#00ADD8"/><text x="340" y="111" fill="#E9E5DC" font-size="13" font-family="'Fraunces', Georgia, 'Times New Roman', serif">Go</text><text x="463" y="111" fill="#8B928C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace" text-anchor="end">25%</text><rect x="324" y="124" width="9" height="9" rx="2" fill="#A97BFF"/><text x="340" y="133" fill="#E9E5DC" font-size="13" font-family="'Fraunces', Georgia, 'Times New Roman', serif">Kotlin</text><text x="463" y="133" fill="#8B928C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace" text-anchor="end">15%</text><rect x="324" y="146" width="9" height="9" rx="2" fill="#F05138"/><text x="340" y="155" fill="#E9E5DC" font-size="13" font-family="'Fraunces', Georgia, 'Times New Roman', serif">Swift</text><text x="463" y="155" fill="#8B928C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace" text-anchor="end">8%</text><rect x="324" y="168" width="9" height="9" rx="2" fill="#dea584"/><text x="340" y="177" fill="#E9E5DC" font-size="13" font-family="'Fraunces', Georgia, 'Times New Roman', serif">Rust</text><text x="463" y="177" fill="#8B928C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace" text-anchor="end">2%</text>
+<rect class="bar b0" x="324" y="54" width="60" height="9" rx="4.5" fill="#3178c6"/><rect class="bar b1" x="385" y="54" width="35" height="9" rx="4.5" fill="#00ADD8"/><rect class="bar b2" x="421" y="54" width="21" height="9" rx="4.5" fill="#A97BFF"/><rect class="bar b3" x="443" y="54" width="11" height="9" rx="4.5" fill="#F05138"/><rect class="bar b4" x="455" y="54" width="3" height="9" rx="4.5" fill="#dea584"/>
+<g class="row r0"><rect x="324" y="80" width="9" height="9" rx="2" fill="#3178c6"/><text x="340" y="89" fill="#E9E5DC" font-size="13" font-family="'Fraunces', Georgia, 'Times New Roman', serif">TypeScript</text><text x="463" y="89" fill="#8B928C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace" text-anchor="end">43%</text></g><g class="row r1"><rect x="324" y="102" width="9" height="9" rx="2" fill="#00ADD8"/><text x="340" y="111" fill="#E9E5DC" font-size="13" font-family="'Fraunces', Georgia, 'Times New Roman', serif">Go</text><text x="463" y="111" fill="#8B928C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace" text-anchor="end">25%</text></g><g class="row r2"><rect x="324" y="124" width="9" height="9" rx="2" fill="#A97BFF"/><text x="340" y="133" fill="#E9E5DC" font-size="13" font-family="'Fraunces', Georgia, 'Times New Roman', serif">Kotlin</text><text x="463" y="133" fill="#8B928C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace" text-anchor="end">15%</text></g><g class="row r3"><rect x="324" y="146" width="9" height="9" rx="2" fill="#F05138"/><text x="340" y="155" fill="#E9E5DC" font-size="13" font-family="'Fraunces', Georgia, 'Times New Roman', serif">Swift</text><text x="463" y="155" fill="#8B928C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace" text-anchor="end">8%</text></g><g class="row r4"><rect x="324" y="168" width="9" height="9" rx="2" fill="#dea584"/><text x="340" y="177" fill="#E9E5DC" font-size="13" font-family="'Fraunces', Georgia, 'Times New Roman', serif">Rust</text><text x="463" y="177" fill="#8B928C" font-size="12" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Consolas, monospace" text-anchor="end">2%</text></g>
 </svg>

@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="288" viewBox="0 0 880 288" role="img" aria-label="M4Labs single-contract architecture: proto schema generating TypeScript, Swift and Kotlin clients, talking via Connect to Go BFFs, gRPC to a modular Go backend, and onward to legacy hospital ERP and cloud services.">
+<title>M4Labs Architecture</title>
+<desc>One Protobuf schema generates typed clients for web, iOS, and Android. Runtime requests flow from clients via Connect to Go BFFs, over gRPC to a modular Go backend (10 services consolidated to 1), and out to the legacy hospital ERP and cloud services, with 32 to 4 to 0 core Postgres databases.</desc>
+<style>
+  .flow {
+    stroke-dasharray: 5 6;
+    animation: march 2.6s linear infinite;
+  }
+  .packet {
+    opacity: 0;
+    animation: travel 3.6s ease-in-out infinite;
+  }
+  .p1 { animation-delay: 0s; }
+  .p2 { animation-delay: .85s; }
+  .p3 { animation-delay: 1.7s; }
+  .stat-in {
+    opacity: 0;
+    animation: fadeIn .55s ease forwards;
+  }
+  .s1 { animation-delay: .2s; }
+  .s2 { animation-delay: .4s; }
+  .s3 { animation-delay: .6s; }
+  .live-dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes march {
+    to { stroke-dashoffset: -22; }
+  }
+  @keyframes travel {
+    0% { opacity: 0; transform: translateX(0); }
+    18%, 78% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(46px); }
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .45; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .flow, .packet, .stat-in, .live-dot {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    .packet { opacity: 0 !important; }
+  }
+</style>
+<rect x="0.5" y="0.5" width="879" height="287" rx="16" fill="#F5F2EB" stroke="#DCD6C8"/>
+
+<!-- Header -->
+<text x="28" y="30" fill="#846A39" font-size="11" letter-spacing="2" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">M4LABS · SINGLE-CONTRACT PLATFORM ARCHITECTURE</text>
+<rect x="698" y="15" width="154" height="22" rx="11" fill="rgba(31,125,102,0.09)" stroke="rgba(31,125,102,0.38)"/>
+<circle class="live-dot" cx="712" cy="26" r="3.2" fill="#1F7D66"/>
+<text x="722" y="30" fill="#1F7D66" font-size="10" letter-spacing="1.2" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">NO CORE POSTGRES</text>
+
+<!-- Band 1: Build-time codegen -->
+<rect x="28" y="54" width="160" height="58" rx="10" fill="rgba(155,120,46,0.08)" stroke="rgba(155,120,46,0.42)"/>
+<text x="108" y="79" text-anchor="middle" fill="#9B782E" font-size="14" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">proto/</text>
+<text x="108" y="99" text-anchor="middle" fill="#646058" font-size="11.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">One Buf schema</text>
+
+<!-- Connector: proto -> typed clients -->
+<line class="flow" x1="188" y1="83" x2="294" y2="83" stroke="#9B782E" stroke-width="1.6"/>
+<polygon points="292,78 302,83 292,88" fill="#9B782E"/>
+<text x="243" y="74" text-anchor="middle" fill="#846A39" font-size="10.5" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">buf generate</text>
+
+<!-- Typed Clients Group -->
+<rect x="304" y="49" width="548" height="68" rx="12" fill="#EFEBE1" stroke="#DCD6C8" stroke-dasharray="4 4"/>
+<text x="320" y="64" fill="#646058" font-size="9.5" letter-spacing="1.6" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">GENERATED TYPED CLIENTS</text>
+
+<rect x="318" y="71" width="164" height="36" rx="8" fill="#FCFBF7" stroke="#DCD6C8"/>
+<text x="400" y="93" text-anchor="middle" fill="#1C1915" font-size="12.5" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">TypeScript <tspan fill="#646058" font-weight="400">· web</tspan></text>
+
+<rect x="496" y="71" width="164" height="36" rx="8" fill="#FCFBF7" stroke="#DCD6C8"/>
+<text x="578" y="93" text-anchor="middle" fill="#1C1915" font-size="12.5" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Swift <tspan fill="#646058" font-weight="400">· iOS</tspan></text>
+
+<rect x="674" y="71" width="164" height="36" rx="8" fill="#FCFBF7" stroke="#DCD6C8"/>
+<text x="756" y="93" text-anchor="middle" fill="#1C1915" font-size="12.5" font-weight="600" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Kotlin <tspan fill="#646058" font-weight="400">· Android</tspan></text>
+
+<!-- Band 2: Runtime flow -->
+<text x="28" y="138" fill="#646058" font-size="9.5" letter-spacing="1.6" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">RUNTIME REQUEST PATH</text>
+
+<rect x="28" y="148" width="164" height="60" rx="10" fill="#FCFBF7" stroke="#DCD6C8"/>
+<text x="110" y="174" text-anchor="middle" fill="#1C1915" font-size="13.5" font-weight="600" font-family="'Fraunces', Georgia, 'Times New Roman', serif">Clients</text>
+<text x="110" y="194" text-anchor="middle" fill="#646058" font-size="11" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Web · iOS · Android · Tablet</text>
+
+<line class="flow" x1="192" y1="178" x2="241" y2="178" stroke="#1F7D66" stroke-width="1.6"/>
+<polygon points="239,173 248,178 239,183" fill="#1F7D66"/>
+<circle class="packet p1" cx="195" cy="178" r="3" fill="#1F7D66"/>
+<text x="220" y="168" text-anchor="middle" fill="#1F7D66" font-size="10" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">Connect</text>
+
+<rect x="250" y="148" width="146" height="60" rx="10" fill="#FCFBF7" stroke="#DCD6C8"/>
+<text x="323" y="174" text-anchor="middle" fill="#1C1915" font-size="13.5" font-weight="600" font-family="'Fraunces', Georgia, 'Times New Roman', serif">Go BFFs</text>
+<text x="323" y="194" text-anchor="middle" fill="#646058" font-size="11" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Edge per surface</text>
+
+<line class="flow" x1="396" y1="178" x2="445" y2="178" stroke="#1F7D66" stroke-width="1.6"/>
+<polygon points="443,173 452,178 443,183" fill="#1F7D66"/>
+<circle class="packet p2" cx="399" cy="178" r="3" fill="#1F7D66"/>
+<text x="424" y="168" text-anchor="middle" fill="#1F7D66" font-size="10" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">gRPC</text>
+
+<rect x="454" y="148" width="174" height="60" rx="10" fill="rgba(31,125,102,0.09)" stroke="rgba(31,125,102,0.38)"/>
+<text x="541" y="174" text-anchor="middle" fill="#1C1915" font-size="13.5" font-weight="600" font-family="'Fraunces', Georgia, 'Times New Roman', serif">Modular Go Backend</text>
+<text x="541" y="194" text-anchor="middle" fill="#646058" font-size="11" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">10 domain services → 1</text>
+
+<line class="flow" x1="628" y1="178" x2="677" y2="178" stroke="#9B782E" stroke-width="1.6"/>
+<polygon points="675,173 684,178 675,183" fill="#9B782E"/>
+<circle class="packet p3" cx="631" cy="178" r="3" fill="#9B782E"/>
+<text x="656" y="168" text-anchor="middle" fill="#846A39" font-size="10" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">gRPC</text>
+
+<rect x="686" y="148" width="166" height="60" rx="10" fill="#FCFBF7" stroke="#DCD6C8"/>
+<text x="769" y="174" text-anchor="middle" fill="#1C1915" font-size="13.5" font-weight="600" font-family="'Fraunces', Georgia, 'Times New Roman', serif">ERP &amp; Cloud</text>
+<text x="769" y="194" text-anchor="middle" fill="#646058" font-size="11" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Legacy ERP · GCP</text>
+
+<!-- Bottom Proof Strip -->
+<line x1="28" y1="227" x2="852" y2="227" stroke="#DCD6C8" stroke-width="1"/>
+
+<g class="stat-in s1">
+  <text x="28" y="253" fill="#9B782E" font-size="17" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">32 → 4 → 0</text>
+  <text x="28" y="271" fill="#646058" font-size="11.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">core Postgres databases retired</text>
+</g>
+
+<line x1="306" y1="238" x2="306" y2="274" stroke="#DCD6C8" stroke-width="1"/>
+
+<g class="stat-in s2">
+  <text x="330" y="253" fill="#1F7D66" font-size="17" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">55 → 6</text>
+  <text x="330" y="271" fill="#646058" font-size="11.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">CI workflows (zero API changes)</text>
+</g>
+
+<line x1="590" y1="238" x2="590" y2="274" stroke="#DCD6C8" stroke-width="1"/>
+
+<g class="stat-in s3">
+  <text x="614" y="253" fill="#A46431" font-size="17" font-weight="600" font-family="ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace">1.6 s → 8 ms</text>
+  <text x="614" y="271" fill="#646058" font-size="11.5" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">slowest web asset TTFB (local)</text>
+</g>
+</svg>

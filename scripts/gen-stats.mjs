@@ -161,38 +161,80 @@ function render(d) {
   // barra de linguagens (track 324..463, w=139): segmentos por % absoluto, sobra = track
   let bx = 324;
   let segs = "";
+  let idx = 0;
   for (const l of d.topLangs) {
     const w = Math.max(3, Math.round((l.pct / 100) * 139));
-    segs += `<rect x="${bx}" y="54" width="${w}" height="9" rx="4.5" fill="${l.color}"/>`;
+    segs += `<rect class="bar b${idx}" x="${bx}" y="54" width="${w}" height="9" rx="4.5" fill="${l.color}"/>`;
     bx += w + 1;
+    idx++;
   }
 
   // legenda (até 5 linhas)
   let ly = 89;
   let legend = "";
+  let lIdx = 0;
   for (const l of d.topLangs) {
     const nm = l.name.length > 13 ? l.name.slice(0, 12) + "…" : l.name;
-    legend += `<rect x="324" y="${ly - 9}" width="9" height="9" rx="2" fill="${l.color}"/>`;
+    legend += `<g class="row r${lIdx}"><rect x="324" y="${ly - 9}" width="9" height="9" rx="2" fill="${l.color}"/>`;
     legend += `<text x="340" y="${ly}" fill="#E9E5DC" font-size="13" font-family="${FR}">${esc(nm)}</text>`;
-    legend += `<text x="463" y="${ly}" fill="#8B928C" font-size="12" font-family="${MONO}" text-anchor="end">${l.pct}%</text>`;
+    legend += `<text x="463" y="${ly}" fill="#8B928C" font-size="12" font-family="${MONO}" text-anchor="end">${l.pct}%</text></g>`;
     ly += 22;
+    lIdx++;
   }
 
   return `<svg width="495" height="210" viewBox="0 0 495 210" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>GitHub stats for Guilherme Rodniski</title>
 <desc>${fmt(d.commits)} commits (private included), ${fmt(d.prs)} pull requests, ${fmt(d.repos)} repositories, ${fmt(d.languages)} languages. Top languages: ${d.topLangs.map((l) => `${l.name} ${l.pct}%`).join(", ")}.</desc>
+<style>
+  .bar {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: grow .65s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  .b0 { animation-delay: .12s; }
+  .b1 { animation-delay: .22s; }
+  .b2 { animation-delay: .32s; }
+  .b3 { animation-delay: .42s; }
+  .b4 { animation-delay: .52s; }
+  .row { opacity: 0; animation: fadeIn .45s ease-out forwards; }
+  .r0 { animation-delay: .20s; }
+  .r1 { animation-delay: .28s; }
+  .r2 { animation-delay: .36s; }
+  .r3 { animation-delay: .44s; }
+  .r4 { animation-delay: .52s; }
+  .stat { opacity: 0; animation: fadeIn .5s ease-out forwards; }
+  .st1 { animation-delay: .08s; }
+  .st2 { animation-delay: .18s; }
+  .st3 { animation-delay: .28s; }
+  .pulse { animation: breathe 3.2s ease-in-out infinite; }
+  @keyframes grow { to { transform: scaleX(1); } }
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bar, .row, .stat, .pulse {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
 <rect x="0" y="0" width="495" height="210" rx="18" fill="#161B1A"/>
 <line x1="300" y1="34" x2="300" y2="176" stroke="#2A312F" stroke-width="1"/>
 <text x="28" y="42" fill="#B9A87E" font-size="11" letter-spacing="2" font-family="${MONO}">GITHUB · INCL. PRIVATE</text>
-<text x="28" y="98" fill="#E9E5DC" font-size="54" font-weight="600" font-family="${MONO}">${fmt(d.commits)}</text>
-<text x="${heroX}" y="98" fill="#8B928C" font-size="14" font-family="${SANS}">commits</text>
-<text x="28" y="120" fill="#37A88C" font-size="12" font-family="${MONO}">▲ ${fmt(d.thisYear)} this year</text>
-<text x="28" y="166" fill="#C2814B" font-size="22" font-weight="600" font-family="${MONO}">${fmt(d.prs)}</text>
-<text x="28" y="184" fill="#8B928C" font-size="11" font-family="${SANS}">pull requests</text>
-<text x="120" y="166" fill="#37A88C" font-size="22" font-weight="600" font-family="${MONO}">${fmt(d.repos)}</text>
-<text x="120" y="184" fill="#8B928C" font-size="11" font-family="${SANS}">repositories</text>
-<text x="200" y="166" fill="#D2B05A" font-size="22" font-weight="600" font-family="${MONO}">${fmt(d.languages)}</text>
-<text x="200" y="184" fill="#8B928C" font-size="11" font-family="${SANS}">languages</text>
+<g class="stat st1">
+  <text x="28" y="98" fill="#E9E5DC" font-size="54" font-weight="600" font-family="${MONO}">${fmt(d.commits)}</text>
+  <text x="${heroX}" y="98" fill="#8B928C" font-size="14" font-family="${SANS}">commits</text>
+</g>
+<text class="stat st2" x="28" y="120" fill="#37A88C" font-size="12" font-family="${MONO}"><tspan class="pulse">▲</tspan> ${fmt(d.thisYear)} this year</text>
+<g class="stat st3">
+  <text x="28" y="166" fill="#C2814B" font-size="22" font-weight="600" font-family="${MONO}">${fmt(d.prs)}</text>
+  <text x="28" y="184" fill="#8B928C" font-size="11" font-family="${SANS}">pull requests</text>
+  <text x="120" y="166" fill="#37A88C" font-size="22" font-weight="600" font-family="${MONO}">${fmt(d.repos)}</text>
+  <text x="120" y="184" fill="#8B928C" font-size="11" font-family="${SANS}">repositories</text>
+  <text x="200" y="166" fill="#D2B05A" font-size="22" font-weight="600" font-family="${MONO}">${fmt(d.languages)}</text>
+  <text x="200" y="184" fill="#8B928C" font-size="11" font-family="${SANS}">languages</text>
+</g>
 <text x="324" y="42" fill="#B9A87E" font-size="11" letter-spacing="2" font-family="${MONO}">LANGUAGES</text>
 <rect x="324" y="54" width="139" height="9" rx="4.5" fill="#2A312F"/>
 ${segs}
